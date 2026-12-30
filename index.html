@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#080b12">
+<title>Shine Lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b12;color:#fff;font-family:Arial,sans-serif}
+.app{min-height:100vh;padding:24px;display:flex;flex-direction:column;gap:22px}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:800;letter-spacing:2px}
+.logo span{color:#ff7b32}
+.status{color:#9ca3af;font-size:13px}
+.clock{font-size:54px;font-weight:700;margin-top:20px}
+.date{color:#9ca3af;margin-top:5px}
+.card{background:#151b27;border:1px solid #293244;border-radius:20px;padding:20px}
+.card h3{margin:0 0 8px;font-size:17px}
+.card p{margin:0;color:#aab3c2;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.tile{background:#151b27;border:1px solid #293244;border-radius:18px;padding:22px 14px;text-align:center;min-height:110px}
+.tile .symbol{font-size:27px;margin-bottom:12px}
+.tile strong{font-size:14px}
+button{border:0;color:white;background:#ff762e;border-radius:13px;padding:13px 18px;font-weight:bold}
+footer{margin-top:auto;text-align:center;color:#687386;font-size:11px;padding:10px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="logo">SHINE <span>LAB</span></div>
+  <div class="status">CONNECTED EXPERIENCE</div>
+</header>
+
+<section>
+  <div class="clock" id="clock">--:--</div>
+  <div class="date" id="date">Bienvenue dans votre Shine</div>
+</section>
+
+<section class="card">
+  <h3>Bienvenue à bord</h3>
+  <p>Votre interface personnelle est prête.</p>
+</section>
+
+<div class="grid">
+  <div class="tile" onclick="alert('Navigation : ouvrez votre application de navigation sur iPhone.')">
+    <div class="symbol">🧭</div><strong>Navigation</strong>
+  </div>
+  <div class="tile" onclick="alert('Musique : ouvrez Spotify ou Apple Music sur iPhone.')">
+    <div class="symbol">♫</div><strong>Musique</strong>
+  </div>
+  <div class="tile" onclick="alert('Téléphone : utilisez votre iPhone.')">
+    <div class="symbol">☎</div><strong>Téléphone</strong>
+  </div>
+  <div class="tile" onclick="alert('Paramètres Shine Lab')">
+    <div class="symbol">⚙</div><strong>Paramètres</strong>
+  </div>
+</div>
+
+<section class="card">
+  <h3>Shine Lab · Version 0.3</h3>
+  <p>Interface expérimentale pour Dongfeng Shine.</p>
+</section>
+
+<footer>SHINE LAB · PERSONAL PROJECT</footer>
+</div>
+<script>
+function updateClock(){
+ const now=new Date();
+ document.getElementById('clock').textContent=
+ now.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+ document.getElementById('date').textContent=
+ now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+}
+updateClock();
+setInterval(updateClock,1000);
+</script>
+</body>
+</html>
