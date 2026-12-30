@@ -1,22 +1,104 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090e13"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Shine Lab">
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.svg"><title>Shine Lab Next</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d16">
+<title>Shine Lab</title>
 <style>
-:root{--bg:#090e13;--panel:#151e27;--panel2:#1a2530;--muted:#8998a5;--text:#f3f7fa;--mint:#65f0c4;--mint2:#25c99c;--line:#25323d;--red:#ff5367}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}button{font:inherit;color:inherit;border:0;cursor:pointer}.app{max-width:520px;margin:auto;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:76px}.top{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #111a22;position:sticky;top:0;background:#090e13ed;z-index:5}.brand{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:650}.logo{color:var(--mint);font-size:20px}.help{background:none;color:#aab7c1;border:1px solid #3b4853;border-radius:50%;width:23px;height:23px}.screen{display:none;padding:16px 14px 20px}.screen.active{display:block}.heading{font-size:21px;font-weight:650;margin:4px 2px 16px}.hero{text-align:center;padding:10px 8px 16px}.car-art{height:132px;margin:0 auto 7px;max-width:340px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 75%,#1b524c 0,transparent 38%),linear-gradient(180deg,#0b1820,#0b1118 75%);border-radius:12px}.road{position:absolute;bottom:-10px;left:10%;width:80%;height:90px;border-top:1px solid #286b67;transform:perspective(90px) rotateX(28deg)}.road:before,.road:after{content:"";position:absolute;bottom:0;height:100%;width:1px;background:#398b7b;transform-origin:bottom}.road:before{left:15%;transform:rotate(20deg)}.road:after{right:15%;transform:rotate(-20deg)}.car{position:absolute;left:50%;bottom:25px;transform:translateX(-50%);width:116px;height:42px;background:linear-gradient(#283e49,#101820);border:2px solid #4d827c;border-radius:48% 48% 18% 18%;box-shadow:0 0 20px #3ef0c455}.car:before{content:"";position:absolute;left:24px;top:-18px;width:66px;height:24px;background:#1c3039;border:2px solid #57948b;border-radius:55% 55% 5% 5%}.car:after{content:"";position:absolute;left:8px;right:8px;bottom:7px;height:3px;background:#ff5367;box-shadow:0 0 9px #ff5367}.hero h2{font-size:19px;font-weight:550;margin:8px 0}.sub{color:#9aa9b5;font-size:12px;line-height:1.5}.primary{width:100%;padding:13px 16px;border-radius:9px;background:linear-gradient(90deg,#7bf5cd,#50e6bb);color:#062019;font-weight:700;margin:14px 0 17px}.section-label{font-size:12px;color:#a9b6c0;margin:10px 3px 8px}.card{background:var(--panel);border:1px solid #1c2933;border-radius:12px;margin:7px 0;overflow:hidden}.tool,.setting,.session{width:100%;display:flex;align-items:center;text-align:left;padding:12px 11px;gap:10px;background:transparent}.ico{width:20px;color:var(--mint);font-size:16px;text-align:center;flex:none}.grow{flex:1;min-width:0}.label{font-size:12px;font-weight:600}.desc{font-size:10px;color:#8fa0ad;margin-top:4px;line-height:1.35}.chev{color:#80909c;font-size:18px}.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,520px);height:67px;padding-bottom:env(safe-area-inset-bottom);background:#090e13f5;border-top:1px solid #202b34;display:flex;z-index:6}.tab{flex:1;background:none;color:#82919c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px}.tab .ico{font-size:17px;width:auto}.tab.active{color:var(--mint)}.tab.active:after{content:"";height:2px;width:36px;background:var(--mint);position:absolute;bottom:0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:11px}.stat small{display:block;color:#9baab5;font-size:10px}.stat strong{display:block;color:var(--mint);font-size:22px;font-weight:500;margin:5px 0}.table{padding:0 11px 10px}.tr{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid #25323b;font-size:10px;color:#9aa9b5}.tr b{color:#d9e4e9;font-weight:500}.choice{padding:9px;border:1px solid #34434d;border-radius:9px;margin:8px 0;background:#111a22}.choice.selected{border-color:#51dcb5;background:#12342f}.choice-head{display:flex;justify-content:space-between;font-size:12px;font-weight:600}.preview{height:54px;margin-top:8px;border-radius:5px;background:linear-gradient(110deg,#0b2029,#14524b 55%,#101923);position:relative;overflow:hidden}.preview:before{content:"";position:absolute;left:10%;right:10%;top:25px;border-top:1px solid #62d9cb;transform:skewY(-12deg)}.preview:after{content:"◉   ▣   ◉     ▰     ◉";position:absolute;bottom:5px;left:9px;font-size:9px;color:#e6ffff}.toggle{appearance:none;width:34px;height:19px;border-radius:20px;background:#34434d;position:relative;flex:none;margin:0}.toggle:checked{background:#50e3b9}.toggle:before{content:"";position:absolute;width:13px;height:13px;left:3px;top:3px;border-radius:50%;background:#dce7e9;transition:.15s}.toggle:checked:before{left:18px;background:#06251d}.setting .toggle{margin-left:auto}.modal{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:10}.modal.show{display:flex}.sheet{width:min(100%,520px);background:#20262d;border-radius:18px 18px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -10px 35px #0008}.sheet h3{margin:0 0 14px;font-size:16px}.option{display:flex;align-items:center;gap:10px;padding:10px 0;color:#e8eff2}.option input{accent-color:var(--mint)}.actions{display:flex;justify-content:flex-end;gap:18px;margin-top:15px}.actions button{background:none;color:var(--mint);font-size:12px}.note{font-size:10px;color:#8fa0ad;line-height:1.5;padding:6px 2px}.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#26343c;color:#eafbf5;padding:10px 15px;border-radius:9px;font-size:12px;display:none;z-index:12;white-space:nowrap}.toast.show{display:block}.footer-version{text-align:center;color:#667783;font-size:10px;padding:18px}
-</style></head>
-<body><div class="app"><header class="top"><div class="brand"><span class="logo">◢</span><span>Shine Lab Next</span></div><button class="help" onclick="showHelp()">?</button></header>
+*{box-sizing:border-box}
+body{margin:0;background:#080d16;color:#f5f7fb;font-family:Arial,sans-serif}
+header{padding:22px 20px;background:#101a29;border-bottom:1px solid #263449}
+.logo{font-size:25px;font-weight:800;letter-spacing:1px}
+.logo span{color:#ff8b32}
+.sub{color:#9ba9bc;font-size:12px;margin-top:5px}
+main{max-width:950px;margin:auto;padding:20px}
+.status{background:#142235;border:1px solid #293b53;padding:18px;border-radius:16px;margin-bottom:20px}
+.status strong{color:#65e6a2}
+h2{font-size:17px;margin:24px 0 13px}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.app{background:#142235;border:1px solid #293b53;border-radius:16px;padding:20px 8px;text-align:center;text-decoration:none;color:white;min-height:110px}
+.app .emoji{font-size:30px;display:block;margin-bottom:10px}
+.app b{font-size:13px}
+.app:active{background:#263b56}
+.panel{background:#142235;border:1px solid #293b53;padding:17px;border-radius:16px;margin-top:14px}
+button{background:#ff8b32;color:#101010;border:0;border-radius:10px;padding:13px 18px;font-weight:bold;width:100%;font-size:14px}
+.small{font-size:12px;color:#9ba9bc;line-height:1.6}
+footer{text-align:center;color:#65758a;font-size:11px;padding:30px}
+@media(min-width:650px){.apps{grid-template-columns:repeat(3,1fr)}main{padding:30px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">SHINE <span>LAB</span></div>
+  <div class="sub">Votre espace multimédia personnel</div>
+</header>
+
 <main>
-<section id="connect" class="screen active"><div class="hero"><div class="car-art"><div class="road"></div><div class="car"></div></div><h2 id="connectTitle">Waiting for the car</h2><div class="sub" id="connectText">Open CarbitLink in your car, then plug in your iPhone into the USB data port.</div><button class="primary" onclick="connectTest()" id="connectBtn">Connect car</button></div><div class="section-label">Tools</div><div class="card">
-<button class="tool" onclick="toolAction('Tap test','Test tactile non disponible dans cette version web. Utilise cet outil pour vérifier les zones tactiles de l’écran voiture.')"><span class="ico">◉</span><span class="grow"><div class="label">Tap test</div><div class="desc">Walk, swipe, scroll and test before plugging in to verify touch accuracy.</div></span><span class="chev">›</span></button>
-<button class="tool" onclick="toolAction('USB check','iOS Safari ne permet pas de lire directement les données USB de CarbitLink.')"><span class="ico">♆</span><span class="grow"><div class="label">Check USB</div><div class="desc">See what your phone detects</div></span><span class="chev">›</span></button>
-<button class="tool" onclick="toolAction('Preview on the phone','Aperçu de l’interface sur ton iPhone. La projection dépend de CarbitLink.')"><span class="ico">▣</span><span class="grow"><div class="label">Preview on the phone</div><div class="desc">Try Android Auto for 5 minutes</div></span><span class="chev">›</span></button>
-<button class="tool" onclick="toolAction('Simulate car','Simulation visuelle uniquement : aucune voiture n’est détectée.')"><span class="ico">▱</span><span class="grow"><div class="label">Simulate car</div><div class="desc">Run a 3-minute video test</div></span><span class="chev">›</span></button></div></section>
-<section id="sessions" class="screen"><div class="heading">Sessions</div><div class="card"><button class="session" onclick="toolAction('Last connection issue','No USB accessory found. Ce diagnostic est un exemple local.')"><span class="ico">ⓘ</span><span class="grow"><div class="label">Last connection issue</div><div class="desc">No USB accessory found</div></span><span class="chev">›</span></button></div><div class="card"><button class="session" onclick="toolAction('WindLink check','Last USB connection with a reply. Aucune mesure réelle pour le moment.')"><span class="ico">♆</span><span class="grow"><div class="label">WindLink check</div><div class="desc">Last USB connection with a reply</div></span><span class="chev">›</span></button></div><div class="card"><button class="session" onclick="toolAction('Last Direct session','Aucune session directe enregistrée dans cette version.')"><span class="ico">♆</span><span class="grow"><div class="label">Last Direct session</div><div class="desc">—</div></span><span class="chev">›</span></button></div><div class="section-label">Your two most recent USB connections.</div><div class="card"><div class="section-label">Typical USB response</div><div class="stats"><div class="stat"><small>Latest</small><strong>30 ms</strong><small>13 samples</small></div><div class="stat"><small>Previous</small><strong>7 ms</strong><small>1 sample</small></div></div><div class="note">Time from lifting your finger to the next video frame received by the car. These values are demonstration data.</div><div class="table"><div class="tr"><b>USB drive</b><b>Latest　 Previous</b></div><div class="tr"><span>Video</span><b>Direct　 Direct</b></div><div class="tr"><span>Version</span><b>0.5.27　 0.5.27</b></div><div class="tr"><span>Resolution</span><b>1280 × 480</b></div><div class="tr"><span>Frame limit</span><b>30 fps</b></div><div class="tr"><span>Last output</span><b>9.9 fps</b></div></div><button class="tool" onclick="toolAction('Session details','Les données détaillées seront disponibles après intégration d’un protocole de diagnostic compatible.')"><span class="ico">▥</span><span class="label">Show details</span><span class="chev">›</span></button></div></section>
-<section id="settings" class="screen"><div class="heading">Settings</div><div class="section-label">Video</div><div class="note">Changes apply on the next connection.</div><div class="card"><div class="setting"><span class="grow"><div class="label">Use Legacy video</div><div class="desc">Direct is the default. Turn this on if the picture is black or distorted.</div></span><input class="toggle" type="checkbox" onchange="toast('Préférence enregistrée localement')"></div></div><div class="section-label">Android Auto size</div><div id="sizes"></div><div class="section-label">Preferences</div><div class="card"><button class="setting" onclick="openModal('language')"><span class="ico">☷</span><span class="grow"><div class="label">App language</div><div class="desc" id="languageValue">Phone language</div></span><span class="chev">›</span></button><button class="setting" onclick="openModal('appearance')"><span class="ico">▣</span><span class="grow"><div class="label">App appearance</div><div class="desc" id="appearanceValue">Auto · Auto-Switch</div></span><span class="chev">›</span></button></div><div class="note">Choose the map appearance mode independently from Android Auto. Day/night hours are based on your phone settings.</div><div class="section-label">Connection</div><div class="card"><div class="setting"><span class="grow"><div class="label">Auto-connect</div><div class="desc">Start with CarbitLink over USB.</div></span><input class="toggle" type="checkbox" checked onchange="toast('Préférence enregistrée localement')"></div><div class="setting"><span class="grow"><div class="label">Stay in the background</div><div class="desc">Keep the app running after connection, when supported.</div></span><input class="toggle" type="checkbox" onchange="toast('Préférence enregistrée localement')"></div><button class="setting" onclick="toolAction('Android Auto settings','Les réglages Android Auto ne sont pas disponibles sur iOS.')"><span class="ico">☷</span><span class="grow"><div class="label">CarbitLink settings</div></span><span class="chev">›</span></button></div><div class="footer-version">Shine Lab Next · iOS prototype 0.1.0</div></section>
-</main><nav class="bottom"><button class="tab active" data-tab="connect" onclick="tab('connect',this)"><span class="ico">♧</span>Connect</button><button class="tab" data-tab="sessions" onclick="tab('sessions',this)"><span class="ico">▥</span>Sessions</button><button class="tab" data-tab="settings" onclick="tab('settings',this)"><span class="ico">☷</span>Settings</button></nav></div>
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><h3 id="modalTitle">Choose</h3><div id="modalBody"></div><div class="actions"><button onclick="closeModal()">CANCEL</button><button onclick="saveModal()">OK</button></div></div></div><div class="toast" id="toast"></div>
+  <div class="status">
+    <strong>● SHINE LAB ACTIVÉ</strong>
+    <p class="small">Interface prête à être utilisée sur votre Dongfeng Shine.</p>
+  </div>
+
+  <h2>Navigation</h2>
+  <div class="apps">
+    <a class="app" href="https://www.waze.com/live-map" target="_blank">
+      <span class="emoji">🧭</span><b>Waze</b>
+    </a>
+    <a class="app" href="https://maps.google.com" target="_blank">
+      <span class="emoji">🗺️</span><b>Google Maps</b>
+    </a>
+    <a class="app" href="https://www.google.com" target="_blank">
+      <span class="emoji">🔎</span><b>Recherche</b>
+    </a>
+  </div>
+
+  <h2>Musique et divertissement</h2>
+  <div class="apps">
+    <a class="app" href="https://open.spotify.com" target="_blank">
+      <span class="emoji">🎵</span><b>Spotify</b>
+    </a>
+    <a class="app" href="https://music.apple.com" target="_blank">
+      <span class="emoji">🎧</span><b>Apple Music</b>
+    </a>
+    <a class="app" href="https://www.youtube.com" target="_blank">
+      <span class="emoji">▶️</span><b>YouTube</b>
+    </a>
+  </div>
+
+  <h2>Communication</h2>
+  <div class="apps">
+    <a class="app" href="https://web.whatsapp.com" target="_blank">
+      <span class="emoji">💬</span><b>WhatsApp Web</b>
+    </a>
+    <a class="app" href="tel:">
+      <span class="emoji">📞</span><b>Téléphone</b>
+    </a>
+    <a class="app" href="sms:">
+      <span class="emoji">✉️</span><b>Messages</b>
+    </a>
+  </div>
+
+  <h2>Connexion et diagnostic</h2>
+  <div class="panel">
+    <p><b>État de Shine Lab</b></p>
+    <p class="small" id="diagnostic">Interface chargée. Connexion CarbitLink non détectable depuis cette page web.</p>
+    <button onclick="diagnostic()">Vérifier l'interface</button>
+  </div>
+
+  <div class="panel">
+    <b>À propos</b>
+    <p class="small">Shine Lab est une interface web personnalisée. Les raccourcis ouvrent les services correspondants. L'accès réel à CarPlay et aux fonctions du système multimédia dépend de la compatibilité de l'écran et de CarbitLink.</p>
+  </div>
+</main>
+
+<footer>SHINE LAB · Version 0.2.0</footer>
+
 <script>
-const sizes=[['Auto','Automatically choose a layout'],['More map · smaller controls','More map, smaller controls'],['Larger controls','Larger controls']];let selectedSize=1,modalType='';const saved=JSON.parse(localStorage.getItem('shinePrefs')||'{}');selectedSize=saved.size??1;function renderSizes(){document.getElementById('sizes').innerHTML=sizes.map((s,i)=>`<div class="choice ${selectedSize===i?'selected':''}" onclick="selectSize(${i})"><div class="choice-head"><span>${s[0]}</span><span>${selectedSize===i?'◉':'◯'}</span></div><div class="preview"></div><div class="desc">${s[1]}. Android Auto places the bar and music controls. Some sizes may look the same on your screen.</div></div>`).join('')}function selectSize(i){selectedSize=i;savePrefs();renderSizes();toast('Taille enregistrée localement')}function savePrefs(){localStorage.setItem('shinePrefs',JSON.stringify({size:selectedSize,language:document.getElementById('languageValue').textContent,appearance:document.getElementById('appearanceValue').textContent}))}function tab(id,el){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===el))}function toast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2300)}function toolAction(t,d){document.getElementById('modalTitle').textContent=t;document.getElementById('modalBody').innerHTML=`<p class="sub">${d}</p>`;document.querySelector('.actions').style.display='none';document.getElementById('modal').classList.add('show')}function showHelp(){toolAction('Shine Lab iOS','Prototype fidèle de l’interface Shine Lab Next. Les fonctions USB et CarbitLink ne sont pas encore connectées. Les statistiques affichées sont des exemples.') }function closeModal(){document.getElementById('modal').classList.remove('show');document.querySelector('.actions').style.display='flex'}function openModal(type){modalType=type;let title=type==='language'?'App language':'App appearance',opts=type==='language'?['Phone language','English','Français','العربية']:['Auto · Auto-Switch','Day','Night'];let current=type==='language'?document.getElementById('languageValue').textContent:document.getElementById('appearanceValue').textContent;document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=opts.map(o=>`<label class="option"><input type="radio" name="modalOption" value="${o}" ${o===current?'checked':''}> ${o}</label>`).join('');document.getElementById('modal').classList.add('show')}function saveModal(){let v=document.querySelector('input[name="modalOption"]:checked')?.value;if(v){document.getElementById(modalType==='language'?'languageValue':'appearanceValue').textContent=v;savePrefs()}closeModal();toast('Préférence enregistrée')}function connectTest(){document.getElementById('connectTitle').textContent='Waiting for CarbitLink';document.getElementById('connectText').textContent='Cette application web ne peut pas détecter directement la connexion USB. Ouvre CarbitLink et vérifie si la projection affiche Shine Lab.';document.getElementById('connectBtn').textContent='Connection check';toast('Vérification visuelle uniquement')}renderSizes();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script></body></html>
+function diagnostic(){
+  document.getElementById("diagnostic").textContent =
+  "Shine Lab fonctionne correctement. CarbitLink et les fonctions USB ne sont pas accessibles directement depuis Safari.";
+}
+</script>
+</body>
+</html>
